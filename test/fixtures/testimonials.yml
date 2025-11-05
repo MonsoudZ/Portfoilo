@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  client_name: MyString
+  company: MyString
+  position: MyString
+  content: MyText
+  rating: 1
+  image_url: MyString
+  featured: false
+
+two:
+  client_name: MyString
+  company: MyString
+  position: MyString
+  content: MyText
+  rating: 1
+  image_url: MyString
+  featured: false

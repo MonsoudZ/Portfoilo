@@ -10,7 +10,39 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_05_204741) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_05_210335) do
+  create_table "articles", force: :cascade do |t|
+    t.string "author"
+    t.string "category"
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.text "excerpt"
+    t.boolean "featured"
+    t.string "image_url"
+    t.datetime "published_at"
+    t.string "slug"
+    t.text "tags"
+    t.string "title"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "case_studies", force: :cascade do |t|
+    t.text "challenge"
+    t.string "client_name"
+    t.date "completed_at"
+    t.datetime "created_at", null: false
+    t.string "duration"
+    t.boolean "featured"
+    t.string "image_url"
+    t.string "project_type"
+    t.text "results"
+    t.string "slug"
+    t.text "solution"
+    t.text "technologies"
+    t.string "title"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "client_websites", force: :cascade do |t|
     t.string "client_name"
     t.date "completed_at"
@@ -33,6 +65,18 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_05_204741) do
     t.string "live_url"
     t.text "technologies"
     t.string "title"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "testimonials", force: :cascade do |t|
+    t.string "client_name"
+    t.string "company"
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.boolean "featured"
+    t.string "image_url"
+    t.string "position"
+    t.integer "rating"
     t.datetime "updated_at", null: false
   end
 end

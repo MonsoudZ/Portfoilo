@@ -6,4 +6,13 @@ class PagesController < ApplicationController
 
   def about
   end
+
+  def contact
+  end
+
+  def services
+  end
+
+  def resume
+  end
 end
