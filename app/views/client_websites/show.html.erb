@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @client_website %>
+
+<div>
+  <%= link_to "Edit this client website", edit_client_website_path(@client_website) %> |
+  <%= link_to "Back to client websites", client_websites_path %>
+
+  <%= button_to "Destroy this client website", @client_website, method: :delete %>
+</div>

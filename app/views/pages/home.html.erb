@@ -1,0 +1,86 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+  <!-- Hero Section -->
+  <div class="container mx-auto px-4 py-16">
+    <div class="text-center mb-16">
+      <h1 class="text-5xl font-bold text-gray-900 mb-4">Welcome to My Portfolio</h1>
+      <p class="text-xl text-gray-600 mb-8">Showcasing my coding projects and client work</p>
+      <%= link_to "About Me", about_path, class: "inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" %>
+    </div>
+
+    <!-- Coding Projects Section -->
+    <div class="mb-16">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Coding Projects</h2>
+        <%= link_to "View All Projects →", projects_path, class: "text-blue-600 hover:text-blue-800 font-semibold" %>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @featured_projects.each do |project| %>
+          <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+            <% if project.image_url.present? %>
+              <img src="<%= project.image_url %>" alt="<%= project.title %>" class="w-full h-48 object-cover rounded-md mb-4">
+            <% else %>
+              <div class="w-full h-48 bg-gray-200 rounded-md mb-4 flex items-center justify-center">
+                <span class="text-gray-400">No image</span>
+              </div>
+            <% end %>
+            <h3 class="text-xl font-bold text-gray-900 mb-2"><%= project.title %></h3>
+            <p class="text-gray-600 mb-4"><%= truncate(project.description, length: 100) %></p>
+            <div class="flex gap-2 mb-4">
+              <% if project.github_url.present? %>
+                <%= link_to "GitHub", project.github_url, class: "text-sm bg-gray-800 text-white px-3 py-1 rounded hover:bg-gray-700", target: "_blank" %>
+              <% end %>
+              <% if project.live_url.present? %>
+                <%= link_to "Live Demo", project.live_url, class: "text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700", target: "_blank" %>
+              <% end %>
+            </div>
+            <%= link_to "View Details", project_path(project), class: "text-blue-600 hover:text-blue-800 font-semibold" %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if @featured_projects.empty? %>
+        <div class="text-center py-12 bg-white rounded-lg shadow">
+          <p class="text-gray-600 mb-4">No projects yet</p>
+          <%= link_to "Add Your First Project", new_project_path, class: "inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Client Websites Section -->
+    <div>
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Client Websites</h2>
+        <%= link_to "View All Client Work →", client_websites_path, class: "text-blue-600 hover:text-blue-800 font-semibold" %>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @featured_client_websites.each do |website| %>
+          <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+            <% if website.image_url.present? %>
+              <img src="<%= website.image_url %>" alt="<%= website.project_name %>" class="w-full h-48 object-cover rounded-md mb-4">
+            <% else %>
+              <div class="w-full h-48 bg-gray-200 rounded-md mb-4 flex items-center justify-center">
+                <span class="text-gray-400">No image</span>
+              </div>
+            <% end %>
+            <h3 class="text-xl font-bold text-gray-900 mb-2"><%= website.project_name %></h3>
+            <p class="text-sm text-gray-500 mb-2">Client: <%= website.client_name %></p>
+            <p class="text-gray-600 mb-4"><%= truncate(website.description, length: 100) %></p>
+            <% if website.live_url.present? %>
+              <%= link_to "Visit Site", website.live_url, class: "text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 inline-block mb-2", target: "_blank" %>
+            <% end %>
+            <%= link_to "View Details", client_website_path(website), class: "text-blue-600 hover:text-blue-800 font-semibold block" %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if @featured_client_websites.empty? %>
+        <div class="text-center py-12 bg-white rounded-lg shadow">
+          <p class="text-gray-600 mb-4">No client websites yet</p>
+          <%= link_to "Add Your First Client Website", new_client_website_path, class: "inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

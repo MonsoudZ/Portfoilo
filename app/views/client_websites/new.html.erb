@@ -1,0 +1,11 @@
+<% content_for :title, "New client website" %>
+
+<h1>New client website</h1>
+
+<%= render "form", client_website: @client_website %>
+
+<br>
+
+<div>
+  <%= link_to "Back to client websites", client_websites_path %>
+</div>

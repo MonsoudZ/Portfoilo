@@ -1,0 +1,2 @@
+class ClientWebsite < ApplicationRecord
+end
